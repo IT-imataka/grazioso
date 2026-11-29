@@ -93,27 +93,32 @@ const ReservationModal = ({
 		setendTime(`${endDatePart} ${newTime}`);
 	};
 
-	const genDateoptions = () => {
+	const genDateoptions = (currentDate: string ) => {
 		const options  = [];
 		const today = new Date();
 		today.setHours(0,0,0,0);
 
+		let targetCurrent = currentDate ? new Date(currentDate) : today;
+		if (mode === "create" && targetCurrent < today){
+			targetCurrent = today;
+		} 
+
 		for (let i = 0; i < weekNum; i++) { 
-			const d = new Date(today.getTime() + i * 24 * 60 * 60 * 1000);
 
-			const year = d.getFullYear();
-			const month = String(d.getMonth() + 1).padStart(2, "0");
-			const date = String(d.getDate()).padStart(2, "0");
-			const allString = `${year}-${month}-${date}`;
+			const targetToday = new Date(targetCurrent.getTime() + i * 24 * 60 * 60 * 1000);
+			const targetYear = targetToday.getFullYear();
+			const targetMonth = String(targetToday.getMonth() + 1).padStart(2,"0");
+			const targetDate = String(targetToday.getDate()).padStart(2,"0");
 
-			const displayDate = `${year}/${month}/${date}`;
-
+			const allString = `${targetYear}-${targetMonth}-${targetDate}`;
+			const displayDate = `${targetYear}/${targetMonth}/${targetDate}`;
+			
 			options.push({value : allString, label : displayDate});
 		}
 		return options;
 	}
 	
-	const genTimeoptions = () => {
+	const genTimeoptions = (currentTime : string) => {
 		const options  = [];
 		const today = new Date();
 
@@ -127,6 +132,13 @@ const ReservationModal = ({
 			const displayTime = `${hour}:${minutes}`;
 
 			options.push({value : timeStr, label : displayTime});
+		}
+
+		const exists : boolean = options.some(e => {
+			return e.value === currentTime;
+		});
+		if (currentTime && !exists) {
+			options.push({value : currentTime, label : currentTime});
 		}
 		return options;
 	}
@@ -171,7 +183,7 @@ const ReservationModal = ({
 								onChange={handleStartDateChange}
 								className="w-full appearance-none px-4 py-2 text-sm rounded-xl bg-white/50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#2A1D17]/50 focus:border-[#2A1D17] text-slate-700 font-medium transition-all cursor-pointer">
 									<option value="">日付を選択&nbsp;</option>
-									{genDateoptions().map((date) => (
+									{genDateoptions(startDatePart).map((date) => (
 										<option key={date.value} value={date.value}>
 											{date.label}
 										</option>
@@ -186,7 +198,7 @@ const ReservationModal = ({
 								onChange={handleStartTimeChange}
 								className="w-full appearance-none px-4 py-2 text-sm rounded-xl bg-white/50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#2A1D17]/50 focus:border-[#2A1D17] text-slate-700 font-medium transition-all cursor-pointer">
 									<option value="">時刻を選択&nbsp;</option>
-									{genTimeoptions().map((time) => (
+									{genTimeoptions(startTimePart).map((time) => (
 										<option key={time.value} value={time.value}>
 											{time.label}
 										</option>
@@ -216,7 +228,7 @@ const ReservationModal = ({
 								onChange={handleEndDateChange}
 								className="w-full appearance-none px-4 py-2 text-sm rounded-xl bg-white/50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#2A1D17]/50 focus:border-[#2A1D17] text-slate-700 font-medium transition-all cursor-pointer">
 								<option value="">日付を選択&nbsp;</option>
-									{genDateoptions().map((date) => (
+									{genDateoptions(endDatePart).map((date) => (
 										<option key={date.value} value={date.value}>
 											{date.label}
 										</option>
@@ -231,7 +243,7 @@ const ReservationModal = ({
 								onChange={handleEndTimeChange}
 								className="w-full appearance-none px-4 py-2 text-sm rounded-xl bg-white/50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#2A1D17]/50 focus:border-[#2A1D17] text-slate-700 font-medium transition-all cursor-pointer">
 									<option value="">時刻を選択&nbsp;</option>
-									{genTimeoptions().map((time) => (
+									{genTimeoptions(endTimePart).map((time) => (
 										<option key={time.value} value={time.value}>
 											{time.label}
 										</option>
