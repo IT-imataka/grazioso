@@ -66,6 +66,11 @@ export default function useReservations() {
     setCreateOpen(false);
   };
 
+	const openReserve = () => {
+		setSelectedRevId(null);
+		setCreateOpen(true);
+	};
+
   useEffect(() => {
     // 非同期でデータを貰い、Stateの更新だけを行うように変更
     const loadData = async () => {
@@ -227,6 +232,7 @@ export default function useReservations() {
     setstartTime,
     endTime,
     setendTime,
+		openReserve,
     // 予約変更用
     handleEditClick,
     editId,

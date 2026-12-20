@@ -34,6 +34,7 @@ export default function Dashboard() {
     setstartTime,
     endTime,
     setendTime,
+		openReserve,
     // 既存予約変更用
     handleEditClick,
     editId,
@@ -111,7 +112,7 @@ export default function Dashboard() {
                     }
                     setstartTime(format(start));
                     setendTime(format(end));
-                    setCreateOpen(true);
+										openReserve();
                   }}
                 />
               </div>
@@ -124,7 +125,7 @@ export default function Dashboard() {
                 currentMonth={currentMonth}
                 reservable={reservables}
                 reservations={reservations}
-                onAddClick={() => setCreateOpen(true)}
+                onAddClick={() => openReserve()}
                 onDelete={handleCancel}
                 onEdit={handleEditClick} />
             </section>
