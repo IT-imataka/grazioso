@@ -18,7 +18,6 @@ export default function AvailabilityTable({ currentMonth, setCurrentMonth }: Pro
     setisMonthOpen,
     currentWeekStart,
     setCurrentWeekStart,
-    monthList,
     preWeek,
     nextWeek,
   } = useCalendar({ currentMonth,setCurrentMonth });
@@ -58,6 +57,12 @@ export default function AvailabilityTable({ currentMonth, setCurrentMonth }: Pro
   };
 	// 年と月を分けて繋ぐ方法だと、labelと比較する際に別扱いになるため繋げた状態で持っておく
 	const yearmonthText = `${currentWeekStart.getFullYear()}年${currentWeekStart.getMonth() + 1}月`;
+	
+	const availabilityToday = new Date();
+	const MONTHS_TO_SHOW :number = 12;
+	const availabilityMonths = Array.from({length : MONTHS_TO_SHOW },( _, i) => {
+		return new Date(availabilityToday.getFullYear() , availabilityToday.getMonth() + i ,1);
+	})
 
   return (
     <div className="min-h-screen bg-[#2A1D17] text-[#D5BA7A] flex flex-col items-center py-7 px-4">
@@ -70,7 +75,7 @@ export default function AvailabilityTable({ currentMonth, setCurrentMonth }: Pro
           </h2>
           {isMonthOpen && (
             <div className='absolute grid grid-cols-4 gap-3 mt-6 p-3 w-full top-full z-99 bg-[#D5BA7A]/5 border border-white/5 backdrop-blur-md shadow-2xl rounded-2xl'>
-            {monthList.map((date) => {
+            {availabilityMonths.map((date) => {
                 const label = `${date.getFullYear()}年${date.getMonth() + 1}月`;
 								const isSelected = label === yearmonthText;
                 return (
