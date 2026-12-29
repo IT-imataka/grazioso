@@ -24,7 +24,7 @@ export default function SettingPage() {
     handleEditClick, } = useReservables();
   return (
     // スマホ時はp-0、PC(lg)時はp-8
-    <div className="relative !flex h-screen w-full items-center justify-center bg-[#EAD8C3] text-slate-100 font-sans p-0 lg:p-8 overflow-hidden">
+    <div className="relative !flex h-dvh w-full items-center justify-center bg-[#EAD8C3] text-slate-100 font-sans p-0 lg:p-8 overflow-hidden">
       {/* <h1 className="text-2xl font-bold mb-6">会議室・備品の管理</h1> */}
 
       {/* スマホ時のみ表示するボトムナビ用の領域 */}

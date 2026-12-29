@@ -49,7 +49,7 @@ export default function Dashboard() {
 
 
   return (
-    <div className="relative !flex h-screen w-full items-center justify-center bg-[#EAD8C3] text-slate-100 font-sans p-0 lg:p-8 overflow-hidden">
+    <div className="relative !flex h-dvh w-full items-center justify-center bg-[#EAD8C3] text-slate-100 font-sans p-0 lg:p-8 overflow-hidden">
 
       {/* === 📱 スマホ用ボトムナビゲーション === */}
       {/* Sidebarコンポーネントの中にボトムナビ機能が含まれているので、
