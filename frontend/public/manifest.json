@@ -1,7 +1,6 @@
 {
   "name": "Grazioso 予約管理",
   "short_name": "Grazioso",
-  "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#EAD8C3",
   "theme_color": "#EAD8C3",
