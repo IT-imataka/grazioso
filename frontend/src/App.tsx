@@ -3,6 +3,7 @@
 
 // Reactrルーティングの実装 遷移する先をきめる
 import { Routes, Route, Navigate } from "react-router-dom";
+import AdminLayout from "./components/AdminLayout"
 import Dashboard from "./pages/Dashboard";
 import SettingPage from "./pages/settingPage";
 import AvailabilityPage from "./pages/AvailabilityPage";
@@ -17,8 +18,10 @@ export default function App() {
 			<Route path="/login" element={ <LoginPage/> }></Route>
 			
 			<Route element={ <ProtectedRoute/> }>
+			<Route element= {<AdminLayout/>}>
 				<Route path="/dashboard" element={ <Dashboard/> }></Route>
 				<Route path="/settings" element={ <SettingPage/> }></Route>
+			</Route>
 			</Route>
     </Routes>
   )
