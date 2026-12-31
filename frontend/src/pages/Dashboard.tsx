@@ -51,14 +51,6 @@ export default function Dashboard() {
   return (
     <div className="relative !flex h-dvh w-full items-center justify-center bg-[#EAD8C3] text-slate-100 font-sans p-0 lg:p-8 overflow-hidden">
 
-      {/* === 📱 スマホ用ボトムナビゲーション === */}
-      {/* Sidebarコンポーネントの中にボトムナビ機能が含まれているので、
-          スマホ画面(lg:hidden)の時だけここに配置して表示させます */}
-      <div className="lg:hidden">
-        <Sidebar />
-        {/* <MobileNavbar></MobileNavbar> */}
-      </div>
-
       {/* メインのガラスボードコンテナ */}
       <div className="relative z-10 !flex h-full w-full max-w-[1920px] scale-100 lg:scale-95 overflow-hidden lg:rounded-[2.5rem] lg:border lg:border-white/10 lg:bg-white/[0.01] lg:shadow-2xl lg:backdrop-blur-3xl">
 

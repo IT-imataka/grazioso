@@ -25,12 +25,6 @@ export default function SettingPage() {
   return (
     // スマホ時はp-0、PC(lg)時はp-8
     <div className="relative !flex h-dvh w-full items-center justify-center bg-[#EAD8C3] text-slate-100 font-sans p-0 lg:p-8 overflow-hidden">
-      {/* <h1 className="text-2xl font-bold mb-6">会議室・備品の管理</h1> */}
-
-      {/* スマホ時のみ表示するボトムナビ用の領域 */}
-      <div className="lg:hidden">
-        <Sidebar />
-      </div>
 
       {/* メインのガラスボードコンテナ: v0の構造を維持しつつCSSアート用に微調整 */}
       {/* スマホ時はフル画面(scale-100)、PC時はscale-95 */}
