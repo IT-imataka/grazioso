@@ -39,7 +39,7 @@ export default function SettingPage() {
 
         {/* 残りのエリア */}
         {/* PC: overflow-hidden, スマホ: overflow-y-auto */}
-        <main className="flex-1 flex flex-col p-4 lg:p-8 overflow-y-auto lg:overflow-hidden pb-24 lg:pb-8">
+        <main className="flex-1 flex flex-col p-4 lg:p-8 overflow-y-auto lg:overflow-hidden pb-0 lg:pb-8">
 
           {/* ヘッダーエリア（タイトル） */}
           <div className="flex justify-between items-center mb-6 shrink-0">
@@ -51,7 +51,7 @@ export default function SettingPage() {
 
           {/* ▼▼ レイアウト修正: flex-1 と min-h-0 を追加して、このエリアが高さいっぱいに広がるように設定 ▼▼ */}
           {/* スマホ: 1カラム(縦積み), PC: 2カラム */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start flex-1 min-h-0 lg:overflow-hidden overflow-y-scroll ">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start flex-1 min-h-0 lg:overflow-hidden pb-24 lg:pb-0 overflow-y-scroll ">
 
             {/* --- 入力フォームエリア (ガラス化) --- */}
             {/* スマホ: h-auto(中身に合わせて伸縮), PC: h-full(画面いっぱい) */}
