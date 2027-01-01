@@ -1,9 +1,9 @@
 // こちらはinterfaceで定義する記法の練習
 
-import { X } from 'lucide-react';
 // いらん これらがあると、状態を共有しないReactは別の状態として扱ってしまう
 // import { useReservables } from '../hooks/useReservables';
 // import useReservations from '../hooks/useReservations';
+import ModalShell from './ModalShell';
 import type { Reservable } from '../api/reservationApi';
 import { RESERVATION_STATUS_MAP } from '../api/reservationApi';
 
@@ -43,7 +43,7 @@ interface Props {
   setstartTime: (value: string) => void;
   endTime: string;
   setendTime: (value: string) => void;
-  title?: string;
+  title: string;
   saveTitle?: string;
 }
 
@@ -53,7 +53,7 @@ const ReservationModal = ({
   selectedRevId,
   editStatus,
   isOpen, onSave, onClose, onSet, onSetStatus ,startTime, endTime, setstartTime, setendTime,
-  title = "予約時間の変更", saveTitle = "変更を保存" }: Props) => {
+  title, saveTitle = "変更を保存" }: Props) => {
   const statusEntries = mode === "create"
     ? Object.entries(RESERVATION_STATUS_MAP).filter(([statusKey]) => statusKey === "pending")
     : Object.entries(RESERVATION_STATUS_MAP);
@@ -143,27 +143,11 @@ const ReservationModal = ({
 		return options;
 	}
 
-  // 開いていないときはnullで早期リターン
-  if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* 背景の暗幕 */}
-      <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
-      />
-
-      {/* モーダル本体 */}
-      <div className="relative w-full max-w-md bg-white/40 backdrop-blur-xl border border-white/50 rounded-[2rem] shadow-2xl p-8 transform transition-all scale-100 overflow-hidden">
-        <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-400/20 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="flex justify-between items-center mb-6 relative z-10">
-          <h3 className="text-xl font-bold text-[#2A1D17] tracking-tight">{title}</h3>
-          <button onClick={onClose} className="p-2 hover:bg-black/5 rounded-full text-slate-500 transition-colors cursor-pointer">
-            <X size={20} />
-          </button>
-        </div>
-
+		<ModalShell
+		 isOpen={isOpen}
+		 onClose={onClose}
+		 title={title}>
         {/* 開始時間 */}
         <div className="space-y-6 relative z-10">
           <div className="mb-4">
@@ -301,9 +285,7 @@ const ReservationModal = ({
             {saveTitle}
           </button>
         </div>
-
-      </div>
-    </div>
+    </ModalShell>
   )
 };
 
