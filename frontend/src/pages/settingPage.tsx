@@ -143,6 +143,7 @@ export default function SettingPage() {
         reservable={reservables}
         // リスト更新時の状態定義をpropsとして渡した方がよいと閃いた
         selectedRevId={selectedRevId}
+				key={selectedRevId ?? "none"}
         // setSelectedRevId={setSelectedRevId} //値渡しみたいなやつ
         // Modalの表示可否の状態を渡す
         isOpen={!!editId}
